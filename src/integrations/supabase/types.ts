@@ -3423,6 +3423,7 @@ export type Database = {
           total_votes: number
         }[]
       }
+      get_referral_bonus: { Args: { p_code: string }; Returns: number }
       get_unhealthy_youtube_creators: {
         Args: Record<PropertyKey, never>
         Returns: {

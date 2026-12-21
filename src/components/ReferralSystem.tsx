@@ -27,13 +27,9 @@ const ReferralSystem = () => {
   }, []);
 
   const fetchBonus = async (code: string) => {
-    const { data } = await supabase
-      .from("referral_codes")
-      .select("bonus_votes_earned")
-      .eq("code", code)
-      .limit(1);
-    if (data && data.length > 0) {
-      setBonusVotes(data[0].bonus_votes_earned);
+    const { data } = await (supabase as any).rpc("get_referral_bonus", { p_code: code });
+    if (typeof data === "number") {
+      setBonusVotes(data);
     }
   };
 
